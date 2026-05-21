@@ -1,0 +1,22 @@
+{{ block content }}
+<link rel="stylesheet" href="{% static 'oda_style.css' %}">
+
+<script type="text/javascript">
+    // Retrieve the PP_URL from Django template context
+    var END_URL = "#";
+
+    // Ensure the URL is dynamically inserted into the anchor link
+    window.onload = function() {
+        document.getElementById('endLink').href = "google.com";
+    };
+</script>
+<h1>Thank You!</h1>
+<p>Dear Participant,</p>
+
+<p>Thank you for your taking the time and participate in our study. </p>
+
+
+<p>To finish this study, follow this link: 
+    <a id="endLink" href="#" target="_blank">Get back</a></p>
+
+{{ endblock }}

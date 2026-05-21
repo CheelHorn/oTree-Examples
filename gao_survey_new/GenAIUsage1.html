@@ -1,0 +1,217 @@
+{{ block title }}GenAI Usage{{ endblock }}
+{{ block content }}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .example-section {
+        border: 1px solid #eee;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+    textarea, input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-family: inherit;
+        box-sizing: border-box;
+    }
+    textarea {
+        min-height: 100px;
+    }
+    button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        margin-top: 20px;
+    }
+    button:hover {
+        background-color: #45a049;
+    }
+    .next-btn {
+        background-color: #4CAF50;
+    }
+    .delete-btn {
+        background-color: #f44336;
+        margin-top: 0;
+    }
+    .delete-btn:hover {
+        background-color: #d32f2f;
+    }
+    #example2-section, #example3-section {
+        display: none;
+    }
+
+    .question-number {
+        font-weight: normal;
+        color: #666;
+    }
+</style>
+<div class="container">
+    <h4>For what tasks do you use generative AI in your everyday activity in general?</h4>
+    <p>Please be completely open and do not restrict yourself to certain areas. On the other hand, please be as precise as possible when you think about an application area.</p>
+    
+    <form>
+        <!-- Example 1 Section -->
+        <div id="example1-section" class="example-section">
+            <h3>Task 1</h3>
+            
+            <div class="form-group">
+                <label for="example1_task">Task Description</label>
+                <textarea id="example1_task" name="example1_task"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="example1_tool"><span class="question-number">1.</span> What tools do you use for achieving the task?</label>
+                <input type="text" id="example1_tool" name="example1_tool">
+            </div>
+
+            <div class="form-group">
+                <label for="example1_automation"><span class="question-number">2.</span> How well does this tool automate the task?</label>
+                <textarea id="example1_automation" name="example1_automation"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="example1_usage"><span class="question-number">3.</span> How do you use the tools for executing the task? Please provide a step by step description if possible or add details about the prompts/tool handling you are using.</label>
+                <textarea id="example1_usage" name="example1_usage"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="example1_needs"><span class="question-number">4.</span> What capabilities does it need to further automate the task?</label>
+                <textarea id="example1_needs" name="example1_needs"></textarea>
+            </div>
+            
+            <button type="button" onclick="showExample2()">Add Task</button>
+        </div>
+        
+        <!-- Example 2 Section (initially hidden) -->
+        <div id="example2-section" class="example-section">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+                <h3>Task 2</h3>
+                <button type="button" class="delete-btn" onclick="deleteExample(2)">Delete Task</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="example2_task">Task Description</label>
+                <textarea id="example2_task" name="example2_task"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="example2_tool"><span class="question-number">1.</span> What tool do you use for achieving the task?</label>
+                <input type="text" id="example2_tool" name="example2_tool">
+            </div>
+            
+            <div class="form-group">
+                <label for="example2_usage"><span class="question-number">2.</span> How do you use the tool for executing the task?</label>
+                <textarea id="example2_usage" name="example2_usage"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="example2_automation"><span class="question-number">3.</span> How well does this tool automate the task?</label>
+                <textarea id="example2_automation" name="example2_automation"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="example2_needs"><span class="question-number">4.</span> What capabilities does it need to further automate the task?</label>
+                <textarea id="example2_needs" name="example2_needs"></textarea>
+            </div>
+            
+            <button type="button" class="next-btn" onclick="showExample3()">Add Task</button>
+        </div>
+        
+        <!-- Example 3 Section (initially hidden) -->
+        <div id="example3-section" class="example-section">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+                <h3>Task 3</h3>
+                <button type="button" class="delete-btn" onclick="deleteExample(3)">Delete Task</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="example3_task">Task Description</label>
+                <textarea id="example3_task" name="example3_task"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="example3_tool"><span class="question-number">1.</span> What tool do you use for achieving the task?</label>
+                <input type="text" id="example3_tool" name="example3_tool">
+            </div>
+            
+            <div class="form-group">
+                <label for="example3_usage"><span class="question-number">2.</span> How do you use the tool for executing the task?</label>
+                <textarea id="example3_usage" name="example3_usage"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="example3_automation"><span class="question-number">3.</span> How well does this tool automate the task?</label>
+                <textarea id="example3_automation" name="example3_automation"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="example3_needs"><span class="question-number">4.</span> What capabilities does it need to further automate the task?</label>
+                <textarea id="example3_needs" name="example3_needs"></textarea>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    function showExample2() {
+        document.getElementById('example2-section').style.display = 'block';
+        document.getElementById('example1-section').querySelector('button').style.display = 'none';
+        window.scrollTo(0, document.getElementById('example2-section').offsetTop);
+    }
+    
+    function showExample3() {
+        document.getElementById('example3-section').style.display = 'block';
+        document.getElementById('example2-section').querySelector('.next-btn').style.display = 'none';
+        window.scrollTo(0, document.getElementById('example3-section').offsetTop);
+    }
+    
+    function deleteExample(exampleNum) {
+        // Hide the section
+        document.getElementById('example' + exampleNum + '-section').style.display = 'none';
+        
+        // Clear all input fields in that section
+        const section = document.getElementById('example' + exampleNum + '-section');
+        const inputs = section.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.value = '';
+        });
+        
+        // If example 2 is deleted and example 3 is visible, hide example 3 too
+        if (exampleNum === 2 && document.getElementById('example3-section').style.display === 'block') {
+            deleteExample(3);
+        }
+        
+        // If example 2 is deleted, make the "Next Example" button visible again in example 1
+        if (exampleNum === 2) {
+            document.getElementById('example1-section').querySelector('button').style.display = 'block';
+        }
+        
+        // If example 3 is deleted, make the "Next Example" button visible again in example 2
+        if (exampleNum === 3) {
+            document.getElementById('example2-section').querySelector('.next-btn').style.display = 'block';
+        }
+    }
+</script>
+    {{ next_button }}
+
+{{ endblock }}

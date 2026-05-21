@@ -1,0 +1,143 @@
+{{ block content }}
+
+<style>
+    .otree-body {
+        max-width: 100%;
+        margin: 0;
+        padding: 0 ;
+    }
+    iframe {
+    height: 90vh; /* Full viewport height */
+    width: 100%;
+    border: none;
+}
+
+</style>
+
+<div style="display: flex; width: 100%; height: 100%; margin: 0; padding: 0;">
+
+    <!-- Left Column (40%) - Survey Questions -->
+    <div style="flex-basis: 30%; padding: 20px;">
+    <p>Please use the assistant to answer the following question.</p>
+
+        <hr>
+
+        <div class="mb-3 _formfield">
+            <p><strong>1. You are required to report to the Human Resources (HR) department, and your manager has requested the following statements regarding employees. 
+                Which of the following statements are true?</strong> <br> (you can select multiple options)</p>
+            <ol>
+                <li><input type="checkbox" /> Our newest employee is Anne Dodsworth.</li>
+                <li><input type="checkbox" /> In total summary, our female employees sold more products.</li>
+                <li><input type="checkbox" /> Andrew Fuller is the employee with the most territories.</li>
+                <li><input type="checkbox" /> Louisiana Hot Spiced Okra is the most selled product of the company. Janet Leverling sold the most of them.</li>
+            </ol>
+        </div>
+
+        <div class="mb-3 _formfield" style="display: none;">
+            <div class="controls">
+                <input type="text" class="form-control" id="id_ctr_obj" name="ctr_task1" value="" required readonly style="font-family: monospace;" />
+            </div>
+        </div>
+
+       
+
+        {{ next_button }}
+    </div>
+
+    {% load static %}
+    <!-- Right Column (60%) - Iframe -->
+    <div style="flex-basis: 70%; padding: 20px; box-sizing: border-box; border-left: 1px solid #ccc;">
+        <iframe id="myIframe" width="100%" height="100%", style="border: none;">
+        </iframe>
+    </div>
+
+    <script type="text/javascript">
+        // Retrieve the playerID from Django template context
+        var playerID = "{{ player.crt_playerID }}";  // or replace with the correct player variable
+        var playerDP1 = "{{ player.crt_DP1 }}"
+        var playerDP2 = "{{ player.crt_DP2 }}"
+        var playerDA_URL = "{{ player.crt_DA_URL }}"
+    
+        // Construct the iframe src URL with playerID
+        //var iframeSrc = "https://datif-pz-dist-sbx-app-01.azurewebsites.net/?DP1=true&DP2=true&ID=" + playerID;
+        var iframeSrc = playerDA_URL+"?DP1="+ playerDP1 +"&DP2="+ playerDP2 +"&ID=" + playerID;
+    
+        // Set the iframe source
+        document.getElementById("myIframe").src = iframeSrc;
+    </script>
+</div>
+
+
+{{ endblock }}
+
+{{ block scripts }}
+
+<script>
+    var trueFalseString = "FFFF";  // Initialize with 4 'F's
+    var trueFalseString2 = "FFFF";  // Initialize with 4 'F's
+    var allInputs = document.getElementsByTagName("input");
+    
+    for (let i = 0; i < allInputs.length; i++) {
+        if (allInputs[i].type == "checkbox") {
+            allInputs[i].onchange = function() {
+                if (i < 4) {  // For checkboxes 1-4, corresponding to first string
+                    setTrueFalse(i, 1);
+                } else if (i < 9) {  // For checkboxes 5-8, corresponding to first string
+                    setTrueFalse(i, 2);
+                } else if (i < 14) {  // For checkboxes 9-12, corresponding to first string
+                    setTrueFalse(i, 3);
+                }
+            };
+        }
+    }
+
+    document.getElementById("id_ctr_obj").value = trueFalseString;
+    document.getElementById("id_ctr_obj2").value = trueFalseString2;
+    document.getElementById("id_ctr_obj3").value = trueFalseString3;
+
+    // Update the strings based on checkbox selection
+    function setTrueFalse(num, group) {
+        if (group === 1) {
+            // Update the first string (trueFalseString)
+            let updatedValue = trueFalseString.split('');
+            updatedValue[num] = allInputs[num].checked ? 'T' : 'F';
+            trueFalseString = updatedValue.join('');
+            document.getElementById("id_ctr_obj").value = trueFalseString;
+        } else if (group === 2) {
+            // Update the second string (trueFalseString2)
+            let updatedValue2 = trueFalseString2.split('');
+            updatedValue2[num - 5] = allInputs[num].checked ? 'T' : 'F';  // Adjust index for second set of checkboxes
+            trueFalseString2 = updatedValue2.join('');
+            document.getElementById("id_ctr_obj2").value = trueFalseString2;
+        }
+        
+    }
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Disable copy, paste, and cut for the entire document
+        document.addEventListener('copy', function (event) {
+            event.preventDefault();
+            alert('Copying is disabled on this page.');
+        });
+
+        document.addEventListener('paste', function (event) {
+            event.preventDefault();
+            alert('Pasting is disabled on this page.');
+        });
+
+        document.addEventListener('cut', function (event) {
+            event.preventDefault();
+            alert('Cutting is disabled on this page.');
+        });
+
+        // Disable right-click (optional)
+        document.addEventListener('contextmenu', function (event) {
+            event.preventDefault();
+            alert('Right-click is disabled.');
+        });
+    });
+</script>
+
+{{ endblock }}

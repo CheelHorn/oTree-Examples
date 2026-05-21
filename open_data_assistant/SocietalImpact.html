@@ -1,0 +1,82 @@
+{{ block content }}
+<link rel="stylesheet" href="{% static 'oda_style.css' %}">
+
+<style>
+    /* --- General layout --- */
+    .otree-body {
+        max-width: 1300px; /* wide layout */
+        margin: auto;
+        font-family: "Inter", "Segoe UI", sans-serif;
+        line-height: 1.5;
+        color: #333;
+    }
+
+    p {
+        font-size: 1.05rem;
+        margin-bottom: 1rem;
+    }
+</style>
+<h1>Questionnaire 3/3</h1>
+<p>
+    Please indicate the extent to which you agree with the following statements on a scale from 1 to 7, where 1 means <em>Strongly Disagree</em> and 7 means <em>Strongly Agree</em>.
+</p>
+
+<hr>
+
+<table class="table likert-table">
+    <thead>
+        <tr>
+            <th style="width: 40%">With the Open Data Assistant and its underlying data ...</th>
+            <th style="width: 8%">1<br><small>Strongly Disagree</small></th>
+            <th style="width: 8%">2<br><small>Disagree</small></th>
+            <th style="width: 8%">3<br><small>Somewhat Disagree</small></th>
+            <th style="width: 8%">4<br><small>Neutral</small></th>
+            <th style="width: 8%">5<br><small>Somewhat Agree</small></th>
+            <th style="width: 8%">6<br><small>Agree</small></th>
+            <th style="width: 8%">7<br><small>Strongly Agree</small></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for field in form %}
+        {% if 'gt' in field.name %}
+        <tr>
+            <td>{{ field.label|safe }}</td>
+            {% for choice in field %}
+            <td>{{ choice }}</td>
+            {% endfor %}
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+
+<table class="table likert-table">
+    <thead>
+        <tr>
+            <th style="width: 40%">I think ...</th>
+            <th style="width: 8%">1<br><small>Strongly Disagree</small></th>
+            <th style="width: 8%">2<br><small>Disagree</small></th>
+            <th style="width: 8%">3<br><small>Somewhat Disagree</small></th>
+            <th style="width: 8%">4<br><small>Neutral</small></th>
+            <th style="width: 8%">5<br><small>Somewhat Agree</small></th>
+            <th style="width: 8%">6<br><small>Agree</small></th>
+            <th style="width: 8%">7<br><small>Strongly Agree</small></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for field in form %}
+        {% if 'tg' in field.name %}
+        <tr>
+            <td>{{ field.label|safe }}</td>
+            {% for choice in field %}
+            <td>{{ choice }}</td>
+            {% endfor %}
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+
+{{ next_button }}
+
+{{ endblock }}

@@ -1,0 +1,91 @@
+{{ block content }}
+
+<style>
+    .otree-body {
+        max-width: 100%;
+        margin: 0;
+        padding: 0 ;
+    }
+    iframe {
+    height: 90vh; /* Full viewport height */
+    width: 100%;
+    border: none;
+}
+
+</style>
+
+<div style="display: flex; width: 100%; height: 100%; margin: 0; padding: 0;">
+
+    <!-- Left Column (40%) - Survey Questions -->
+    <div style="flex-basis: 50%; padding: 20px;">
+        <p>
+            <h4> Introduction to our data assistant </h4><br>
+            Thank you for participating in this content validity assessment. On the right, you see our data assistant in action. When a user asks a question like <em>“How many orders are from London?”</em>, the assistant performs several structured steps:
+            <br>
+            <br>
+            <ol>
+                <li>Identifies relevant tables (e.  g., <code>Ecom_OrdersMaster</code>, <code>CRM_Customers</code>).</li>
+                <li>Lists all available tables in the database to confirm the schema.</li>
+                <li>Executes a query to count the number of orders shipped to London using the <code>Ecom_OrdersMaster</code> table.</li>
+                <li>Returns the response — in this case, <strong>921 orders</strong>.</li>
+            </ol>
+            
+            We are developing a comprehension test to measure how well users understand:<br>
+            <br>
+            <ol>
+                <li>The underlying data available to our LLM-based data assistant (what to access)</li>
+                <li>The functioning of the assistant (how to access the data)</li>
+            </ol>
+            <br>
+            The test consists of six items:
+            <br>
+            <ul>
+                <li>Items 1-3 measure understanding of the assistant's functionality</li>
+                <li>Items 4-6 measure understanding of the underlying data</li>    
+            </ul>
+            <br>
+            Your expert feedback will help ensure our test items effectively measure these constructs.
+        </p>
+        
+        <hr>
+        {{ next_button }}
+    </div>
+    
+
+    <!-- Right Column (60%) - Iframe -->
+    <div style="flex-basis: 50%; padding: 20px; box-sizing: border-box; border-left: 1px solid #ccc; display: flex; justify-content: center; align-items: center;">
+        <img src="{{ static 'global/repr.png' }}" 
+             alt="Assistant Visual"
+             style="max-width: 100%; height: auto;" />
+    </div>
+{{ endblock }}
+
+{{ block scripts }}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Disable copy, paste, and cut for the entire document
+        document.addEventListener('copy', function (event) {
+            event.preventDefault();
+            alert('Copying is disabled on this page.');
+        });
+
+        document.addEventListener('paste', function (event) {
+            event.preventDefault();
+            alert('Pasting is disabled on this page.');
+        });
+
+        document.addEventListener('cut', function (event) {
+            event.preventDefault();
+            alert('Cutting is disabled on this page.');
+        });
+
+        // Disable right-click (optional)
+        document.addEventListener('contextmenu', function (event) {
+            event.preventDefault();
+            alert('Right-click is disabled.');
+        });
+    });
+</script>
+
+{{ endblock }}

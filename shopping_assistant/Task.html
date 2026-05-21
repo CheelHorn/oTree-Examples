@@ -1,0 +1,59 @@
+{{ block content }}
+<style>
+    /* 1. Remove oTree's default layout constraints */
+    .otree-body {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden; /* Prevents the main page from scrolling */
+    }
+
+    .otree-form-errors {
+        display: none; /* Hide error messages that might push content down */
+    }
+
+    /* 2. Style the container to be exactly the size of the screen */
+    .full-screen-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        background-color: white;
+        z-index: 1000; /* Keeps it above other oTree elements */
+    }
+
+    #assistantFrame {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block; /* Removes the bottom whitespace common with inline elements */
+    }
+</style>
+
+<div class="full-screen-container">
+    <iframe id="assistantFrame"></iframe>
+</div>
+
+<script>
+    document.getElementById("assistantFrame").src = 'http://localhost:3000';
+
+    window.addEventListener('message', function(event) {
+        console.log("Received message:", event.data);
+        
+        if (event.data && event.data.action === 'finish_study') {
+            console.log("Items:", event.data.items);
+            liveSend({
+                'products': event.data.items
+            });
+
+            setTimeout(() => {
+                document.getElementById('form').submit();
+            }, 500);
+        }
+    });
+</script>
+
+{{ endblock }}

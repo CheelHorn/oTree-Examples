@@ -1,0 +1,14 @@
+{{ block content }}
+<link rel="stylesheet" href="{% static 'oda_style.css' %}">
+
+<h2>Thank you for completing the survey!</h2>
+
+<p>We would appreciate any additional comments or feedback you may have.</p>
+
+<h3>Additional Comments</h3>
+
+    {{ formfields }}
+
+    {{ next_button }}
+
+{{ endblock }}

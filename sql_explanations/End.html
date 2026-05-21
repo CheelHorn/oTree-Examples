@@ -1,0 +1,23 @@
+{{ block title }}Experiment Finish {{ endblock }}
+
+{{ block content }}
+
+<script type="text/javascript">
+    // Retrieve the PP_URL from Django template context
+    var END_URL = "https://app.prolific.com/submissions/complete?cc=CYEM6KKC";
+
+    // Ensure the URL is dynamically inserted into the anchor link
+    window.onload = function() {
+        document.getElementById('endLink').href = END_URL;
+    };
+</script>
+<p>Dear Participant,</p>
+
+<p>Thank you for your taking the time and participate in our study. </p>
+
+
+<p>To finish this study, follow this link: 
+    <a id="endLink" href="#" target="_blank">Get back</a></p>
+
+{{ endblock }}
+

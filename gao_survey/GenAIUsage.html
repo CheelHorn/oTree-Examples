@@ -1,0 +1,77 @@
+{{ block title }}
+    Software and Tools
+{{ endblock }}
+
+{{ block content }}
+    <p>Which of the following tools do you use? (Select all that apply)</p>
+
+    <div style="margin-bottom: 20px;">
+        {{ for choice in C.TOOL_CHOICES }}
+            <div class="form-check">
+                <input class="form-check-input tool-checkbox" type="checkbox" value="{{ choice }}" id="check_{{ forloop.counter }}">
+                <label class="form-check-label" for="check_{{ forloop.counter }}">
+                    {{ choice }}
+                </label>
+            </div>
+        {{ endfor }}
+    </div>
+
+    <div id="other_text_container" style="display: none; margin-left: 25px; margin-bottom: 20px;">
+        {{ formfield 'genai_usage_others' }}
+    </div>
+
+    <input type="hidden" name="genai_usage_tools" id="id_genai_usage_tools">
+
+    {{ next_button }}
+
+    <script>
+        const checkboxes = document.querySelectorAll('.tool-checkbox');
+        const hiddenInput = document.getElementById('id_genai_usage_tools');
+        const otherContainer = document.getElementById('other_text_container');
+        const otherTextInput = document.getElementById('id_genai_usage_others');
+
+        let noneCheckbox, otherCheckbox;
+
+        // Identify the "None" and "Other" boxes
+        checkboxes.forEach(cb => {
+            if (cb.value === 'I currently do not use such tools') noneCheckbox = cb;
+            if (cb.value === 'Other') otherCheckbox = cb;
+        });
+
+        // Function to update the hidden field and handle UI logic
+        function updateForm() {
+            let selectedTools = [];
+            
+            checkboxes.forEach(cb => {
+                if (cb.checked) selectedTools.push(cb.value);
+            });
+
+            // Write the comma-separated string to the hidden field for oTree to save
+            hiddenInput.value = selectedTools.join(',');
+
+            // Show/Hide "Other" text box
+            if (otherCheckbox && otherCheckbox.checked) {
+                otherContainer.style.display = 'block';
+            } else {
+                otherContainer.style.display = 'none';
+                if(otherTextInput) otherTextInput.value = ''; // Clear text if unchecked
+            }
+        }
+
+        // Add event listeners for click behavior
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', function() {
+                // Exclusivity logic for "None"
+                if (this === noneCheckbox && this.checked) {
+                    checkboxes.forEach(box => { if (box !== noneCheckbox) box.checked = false; });
+                } else if (this.checked && noneCheckbox) {
+                    noneCheckbox.checked = false;
+                }
+                updateForm();
+            });
+        });
+
+        // Initialize state on page load
+        updateForm();
+    </script>
+{{ endblock }}

@@ -1,0 +1,40 @@
+{{ block content }}
+<link rel="stylesheet" href="{{ static 'oda_style.css' }}">
+
+<style>
+    /* Align form fields left inside the centered container */
+    .form-wrapper {
+        display: inline-block;       /* keeps it centered as a block but aligns contents left */
+        text-align: left;
+    }
+
+    /* Make sure radio buttons and labels are properly aligned */
+    .form-wrapper label {
+        display: flex;
+        align-items: center;
+        font-size: 1rem;
+        margin-bottom: 0.8rem;
+        cursor: pointer;
+    }
+
+    .form-wrapper input[type="radio"] {
+        margin-right: 0.6rem;
+        transform: scale(1.2); /* slightly larger for clarity */
+    }
+
+    /* Keep button centered below the form */
+    .transition-container button {
+        margin-top: 1.5rem;
+    }
+</style>
+
+<div class="transition-container">
+    <h2>Task 2 / 3</h2>
+    <div class="form-wrapper">
+        {{ formfields }}
+    </div>
+    
+    {{ next_button }}
+</div>
+
+{{ endblock }}

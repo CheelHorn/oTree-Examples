@@ -1,0 +1,50 @@
+{{ block title }}Survey Part 1 {{ endblock }}
+
+{{ block content }}
+<style>
+    .otree-body {
+        max-width: 80%;
+    }
+
+    input {
+        /* Optional: Style the input if needed */
+    }
+
+    .table th:not(:first-child), .table td:not(:first-child) {
+        width: 8%; /* Ensures equal width for rating columns only */
+    }
+</style> 
+    <p>
+        Please answer the following questions on a <strong>7-point Likert scale</strong>, where 1 means Strongly Disagree and 7 means Strongly Agree.
+    </p>
+
+    <hr>
+
+    <table class="table table-bordered text-center">
+        <thead>
+            <tr>
+                <th>Question</th>
+                <th>Strongly Disagree</th>
+                <th>Disagree</th>
+                <th>Somewhat Disagree</th>
+                <th>Neutral</th>
+                <th>Somewhat Agree</th>
+                <th>Agree</th>
+                <th>Strongly Agree</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for field in form %}
+            <tr>
+                <td>{{ field.label|safe }}</td>  {# Enables HTML formatting in labels #}
+                {% for choice in field %}
+                <td>{{ choice }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {{ next_button }}
+
+{{ endblock }}

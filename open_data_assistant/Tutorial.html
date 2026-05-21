@@ -1,0 +1,111 @@
+{{ block content }}
+<link rel="stylesheet" href="{{ static 'oda_style.css' }}">
+
+<style>
+    .intro-container {
+        max-width: 900px;
+        margin: 5vh auto;
+        font-family: "Inter", "Segoe UI", sans-serif;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    .intro-container img {
+        display: block;
+        margin: 1.5rem auto;
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 2rem 0;
+    }
+</style>
+
+<div class="intro-container">
+    <h1>Introduction to the Texas Open Data Assistant</h1>
+
+    <p>
+        In this study, you will interact with an <strong>AI-powered assistant</strong> designed to help you explore Texas government open data.  
+        The assistant allows you to find relevant information quickly and easily using <strong>natural language queries</strong>.
+    </p>
+
+    <p>
+        Before you begin the tasks, please take a moment to familiarize yourself with the assistant's interface and features.
+    </p>
+
+    <hr>
+
+    <h2>The Assistant Interface</h2>
+    <p>
+        Below are screenshots of the <em>Texas Open Data Assistant</em>.  
+        You can ask questions in plain English, and the assistant will retrieve information from Texas open data portal to generate a response.
+    </p>
+
+    <img src="{{ static 'images/Baseline_Init.png' }}" alt="Assistant with empty screen">
+
+    {{ if player.DP1_isActive == 'false' and player.DP2_isActive == 'false' }}
+        <p>
+            The assistant will provide answers based solely on available Texas open data.
+        </p>
+        <img src="{{ static 'images/Baseline_Answer.png' }}" alt="Assistant baseline answer screen">
+
+    {{ elif player.DP1_isActive == 'true' and player.DP2_isActive == 'false' }}
+        <h2>Viewing Identified Datasets</h2>
+        <p>
+            Alongside its answer, the assistant displays all <strong>datasets identified as relevant</strong> to your question.
+        </p>
+        <img src="{{ static 'images/DP1_Answer.png' }}" alt="Assistant showing relevant datasets">
+
+        <p>
+            Click any dataset tile to expand it and view its description, along with a sample of five columns and five rows.
+        </p>
+        <img src="{{ static 'images/DP1_Explanation_Expanded.png' }}" alt="Expanded dataset preview">
+
+    {{ elif player.DP1_isActive == 'false' and player.DP2_isActive == 'true' }}
+        <h2>Viewing the Assistant's Analysis Process</h2>
+        <p>
+            In addition to its final answer, the assistant shows the <strong>analysis steps</strong> it took to arrive at that answer.
+        </p>
+        <img src="{{ static 'images/DP2_Answer.png' }}" alt="Assistant showing analysis steps">
+
+        <p>
+            You can expand each analysis step to explore it in detail.
+        </p>
+        <img src="{{ static 'images/DP2_Explanation_Expanded.png' }}" alt="Expanded analysis explanation">
+
+    {{ else }}
+        <h2>Viewing Datasets and Reasoning</h2>
+        <p>
+            TAlongside its answer, the assistant displays all <strong>relevant datasets</strong> and the <strong>analysis steps</strong> it took to arrive at that answer.
+        </p>
+        <img src="{{ static 'images/Full_Answer.png' }}" alt="Assistant showing datasets and reasoning">
+
+        <p>
+            Click any dataset tile to expand it and view its description, along with a sample of five columns and five rows.
+        </p>
+        <p>
+            You can also expand each analysis step to explore it in detail.
+        </p>
+        <img src="{{ static 'images/Full_Explanation_Expanded.png' }}" alt="Expanded full assistant explanation">
+
+    {{ endif }}
+
+    {{ if player.DP1_isActive == 'true' }}
+        <h2>Exploring Datasets in Detail</h2>
+        <p>
+            You can maximize any dataset table to open a scrollable, interactive view of the full dataset.  
+            This allows you to <strong>filter, sort, and search</strong> through the data directly.
+        </p>
+        <img src="{{ static 'images/Table_Maximized.png' }}" alt="Full dataset view">
+    {{ endif }}
+
+    {{ next_button }}
+</div>
+
+{{ endblock }}

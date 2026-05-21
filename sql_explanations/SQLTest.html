@@ -1,0 +1,43 @@
+{{ block title }}Short SQL Pretest{{ endblock }}
+
+{{ block content }}
+
+<p>
+    This is a very short check of your understanding of basic SQL <em>query logic</em>.
+    Please select <strong>exactly one option</strong> per question. If you are unsure, choose <em>"I dont know"</em>.
+</p>
+
+<hr>
+
+<h3>1) SELECT</h3>
+
+{{ formfield 'pretest_select' }}
+
+<hr>
+
+<h3>2) JOIN</h3>
+
+{{ formfield 'pretest_join' }}
+
+<hr>
+
+<h3>3) WHERE</h3>
+
+{{ formfield 'pretest_where' }}
+
+<hr>
+
+<h3>4) GROUP BY</h3>
+
+{{ formfield 'pretest_group_by' }}
+
+<hr>
+
+<h3>5) HAVING</h3>
+
+{{ formfield 'pretest_having' }}
+
+<br>
+{{ next_button }}
+
+{{ endblock }}

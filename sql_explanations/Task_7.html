@@ -1,0 +1,97 @@
+{{ block content }}
+
+<style>
+  .otree-body { max-width: 100%; margin: 0; padding: 0; }
+  iframe { height: 90vh; width: 100%; border: none; }
+</style>
+
+<div style="display:flex; width:100%; height:100%; margin:0; padding:0;">
+
+  <!-- Left: Tasks -->
+  <div style="flex-basis:30%; padding:20px;">
+    <p>Please use the assistant’s explanation to answer the following questions.</p>
+    <hr>
+
+    <div>
+        SELECT c.customer_id, expensive_orders.freight
+        FROM 
+        (
+            SELECT o.customer_id, o.freight
+            FROM orders o
+            WHERE o.freight > 800
+        ) AS expensive_orders
+        FULL JOIN
+            (
+            SELECT c.customer_id, c.city
+            FROM customers c
+            WHERE c.city = 'Sao Paulo'
+        ) AS c
+        ON c.customer_id = expensive_orders.customer_id;
+    </div>
+
+    <!-- MC #1 -->
+    <div class="mb-3 _formfield">
+      <p><strong>Which of the following statements is TRUE (multiple choice)?</strong></p>
+      <ol>
+        <li>{{ formfield 'task_7_1_mc_a' }}</li>
+        <li>{{ formfield 'task_7_1_mc_b' }}</li>
+        <li>{{ formfield 'task_7_1_mc_c' }}</li>
+        <li>{{ formfield 'task_7_1_mc_d' }}</li>
+      </ol>
+      <small><em>(You may select multiple options.)</em></small>
+    </div>
+
+    <hr>
+
+    <!-- MC #2 (Subqueries specifics) -->
+    <div class="mb-3 _formfield">
+      <p><strong>Pay attention to the inner SELECT statements of the query. Which statements are true (multiple choice)?</strong></p>
+      <ol>
+        <li>{{ formfield 'task_7_2_mc_a' }}</li>
+        <li>{{ formfield 'task_7_2_mc_b' }}</li>
+        <li>{{ formfield 'task_7_2_mc_c' }}</li>
+        <li>{{ formfield 'task_7_2_mc_d' }}</li>
+      </ol>
+      <small><em>(You may select multiple options.)</em></small>
+    </div>
+
+    <hr>
+
+    <!-- SC -->
+    <div class="mb-3 _formfield">
+      {{ formfield 'task_7_sc' }}
+    </div>
+
+    <div style="margin-top:16px;">
+      {{ next_button }}
+    </div>
+  </div>
+
+  <!-- Right: iframe -->
+  <div style="flex-basis:70%; padding:20px; box-sizing:border-box; border-left:1px solid #ccc;">
+    <iframe id="assistantFrame"></iframe>
+  </div>
+
+</div>
+
+<script type="text/javascript">
+  (function () {
+    var explMode = "{{ player.expl_mode }}";
+    var uid      = "{{ player.user_id }}";
+    var baseUrl  = "{{ C.PROTOTYPE_URL }}";
+    var taskId   = "7";
+
+    if (!baseUrl) {
+      baseUrl = "https://www.kit.edu/";
+    } else if (!/^https?:\/\//i.test(baseUrl)) {
+      baseUrl = "https://" + baseUrl;
+    }
+
+    var src = baseUrl + "?mode=" + encodeURIComponent(explMode)
+                      + "&task=" + encodeURIComponent(taskId)
+                      + (uid ? "&uid=" + encodeURIComponent(uid) : "");
+    document.getElementById("assistantFrame").src = src;
+  })();
+</script>
+
+{{ endblock }}

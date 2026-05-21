@@ -1,0 +1,48 @@
+{{ block title }}GenAI Usage{{ endblock }}
+{{ block content }}
+
+<style>
+    .otree-body {
+        max-width: 80%;
+    }
+
+    input {
+        /* Optional: Style the input if needed */
+    }
+
+    .table th:not(:first-child), .table td:not(:first-child) {
+        width: 8%; /* Ensures equal width for rating columns only */
+    }
+</style>
+    <p>
+        For which of the following tasks do you use GenAI tools and if how intense?
+    </p>
+
+    <hr>
+
+    <table class="table table-bordered text-center">
+        <thead>
+            <tr>
+                <th>Task</th>
+                <th>0-20%</th>
+                <th>20-40%</th>
+                <th>40-60%</th>
+                <th>60-80%</th>
+                <th>80-100%</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for field in form %}
+            <tr>
+                <td>{{ field.label|safe }}</td>  {# Enables HTML formatting in labels #}
+                {% for choice in field %}
+                <td>{{ choice }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {{ next_button }}
+
+{{ endblock }}

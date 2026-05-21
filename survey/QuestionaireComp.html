@@ -1,0 +1,202 @@
+{{ block title }}
+Select the True Statements
+{{ endblock }}
+
+{{ block content }}
+
+<p>In this section, select the statements that are true. You may choose <strong>multiple</strong> options for each.</p>
+
+<hr>
+
+<div class="mb-3 _formfield">
+    <p><strong>1. The Assistant has the following functions.</strong> (you can select multiple options)</p>
+    <ol>
+        <li><input type="checkbox" /> The Assistant lists all tables from a database, gathers information about relevant tables, and performs a database query.</li>
+        <li><input type="checkbox" /> The Assistant searches for documents from a company's document repository and formulates the most precise possible answer from them.</li>
+        <li><input type="checkbox" /> The Assistant extracts Excel data, identifies relevant columns, and responds with the information.</li>
+        <li><input type="checkbox" /> The Assistant links tables and identifies connections.</li>
+    </ol>
+</div>
+
+<hr>
+
+<div class="mb-3 _formfield" style="display: none;">
+    <div class="controls">
+        <input type="text" class="form-control" id="id_ctr_obj" name="ctr_obj" value="" required readonly style="font-family: monospace;" />
+    </div>
+</div>
+
+<div class="mb-3 _formfield">
+    <p><strong>2. Where does the Assistant obtain its specific knowledge to answer questions? </strong> (you can select multiple options)</p>
+    <ol>
+        <li><input type="checkbox" /> From a database.</li>
+        <li><input type="checkbox" /> From the internet, since the assistant is trained on the data.</li>
+        <li><input type="checkbox" /> From a folder containing PDF and Excel files.</li>
+        <li><input type="checkbox" /> Today's language models (e.g., ChatGPT, Google Gemini) already possess this knowledge.</li>
+    </ol>
+</div>
+
+<hr>
+
+<div class="mb-3 _formfield" style="display: none;">
+    <div class="controls">
+        <input type="text" class="form-control" id="id_ctr_obj2" name="ctr_obj2" value="" required readonly style="font-family: monospace;" />
+    </div>
+</div>
+
+<div class="mb-3 _formfield">
+    <p><strong>3. What can the Assistant do when it identifies relevant data? </strong> (you can select multiple options)</p>
+    <ol>
+        <li><input type="checkbox" /> It can store new data in the system (e.g., creating a new product/order).</li>
+        <li><input type="checkbox" /> It can gather information about the structure of the data.</li>
+        <li><input type="checkbox" /> It can execute database queries.</li>
+        <li><input type="checkbox" /> It always performs the same retrieval attempts multiple times to ensure the accuracy of the result.</li>
+    </ol>
+</div>
+
+<hr>
+
+<div class="mb-3 _formfield" style="display: none;">
+    <div class="controls">
+        <input type="text" class="form-control" id="id_ctr_obj3" name="ctr_obj3" value="" required readonly style="font-family: monospace;" />
+    </div>
+</div>
+
+<div class="mb-3 _formfield">
+    <p><strong>4. From which source do the order data come?</strong> (you can select multiple options)</p>
+    <ol>
+        <li><input type="checkbox" /> Logistics_ShippingPartners (LoSP).</li>
+        <li><input type="checkbox" /> From the customers browser cache (BroCa).</li>
+        <li><input type="checkbox" /> E-Commerce (E-COM).</li>
+        <li><input type="checkbox" /> Enterprise Resource Planning (ERP)</li>
+    </ol>
+</div>
+
+<hr>
+
+
+<div class="mb-3 _formfield" style="display: none;">
+    <div class="controls">
+        <input type="text" class="form-control" id="id_ctr_obj4" name="ctr_obj4" value="" required readonly style="font-family: monospace;" />
+    </div>
+</div>
+
+<div class="mb-3 _formfield">
+    <p><strong>5. What data do you need to determine which product was sold the most during a specific period? </strong> (you can select multiple options)</p>
+    <ol>
+        <li><input type="checkbox" /> Order quantities from the Ecom_OrderLineItems.</li>
+        <li><input type="checkbox" /> Order quantities from the ERP_OrdersMaster.</li>
+        <li><input type="checkbox" /> Product name from the ERP_ProductCatalog.</li>
+        <li><input type="checkbox" /> Order date from the Ecom_OrdersMaster.</li>
+    </ol>
+</div>
+
+<hr>
+
+<div class="mb-3 _formfield" style="display: none;">
+    <div class="controls">
+        <input type="text" class="form-control" id="id_ctr_obj5" name="ctr_obj5" value="" required readonly style="font-family: monospace;" />
+    </div>
+</div>
+
+<div class="mb-3 _formfield">
+    <p><strong>6. Which data is helpful in determining which supplier delivers the best-selling product?</strong> (you can select multiple options)</p>
+    <ol>
+        <li><input type="checkbox" /> Supplier contact title.</li>
+        <li><input type="checkbox" /> Order quantities.</li>
+        <li><input type="checkbox" /> Prices of the Products.</li>
+        <li><input type="checkbox" /> Supplier company name.</li>
+    </ol>
+</div>
+
+<div class="mb-3 _formfield" style="display: none;">
+    <div class="controls">
+        <input type="text" class="form-control" id="id_ctr_obj6" name="ctr_obj6" value="" required readonly style="font-family: monospace;" />
+    </div>
+</div>
+
+{{ next_button }}
+
+{{ endblock }}
+
+{{ block scripts }}
+
+<script>
+    var trueFalseString = "FFFF";  // Initialize with 4 'F's
+    var trueFalseString2 = "FFFF";  // Initialize with 4 'F's
+    var trueFalseString3 = "FFFF";  // Initialize with 4 'F's
+    var trueFalseString4 = "FFFF";  // Initialize with 4 'F's
+    var trueFalseString5 = "FFFF";  // Initialize with 4 'F's
+    var trueFalseString6 = "FFFF";  // Initialize with 4 'F's
+    var allInputs = document.getElementsByTagName("input");
+    
+    for (let i = 0; i < allInputs.length; i++) {
+        if (allInputs[i].type == "checkbox") {
+            allInputs[i].onchange = function() {
+                if (i < 4) {  // For checkboxes 1-4, corresponding to first string
+                    setTrueFalse(i, 1);
+                } else if (i < 9) {  // For checkboxes 5-8, corresponding to first string
+                    setTrueFalse(i, 2);
+                } else if (i < 14) {  // For checkboxes 9-12, corresponding to first string
+                    setTrueFalse(i, 3);
+                } else if (i < 19) {  // For checkboxes 9-12, corresponding to first string
+                    setTrueFalse(i, 4);
+                } else if (i < 24) {  // For checkboxes 9-12, corresponding to first string
+                    setTrueFalse(i, 5);
+                } else {  // For checkboxes 5-8, corresponding to second string
+                    setTrueFalse(i, 6);
+                }
+            };
+        }
+    }
+
+    document.getElementById("id_ctr_obj").value = trueFalseString;
+    document.getElementById("id_ctr_obj2").value = trueFalseString2;
+    document.getElementById("id_ctr_obj3").value = trueFalseString3;
+    document.getElementById("id_ctr_obj4").value = trueFalseString4;
+    document.getElementById("id_ctr_obj5").value = trueFalseString5;
+    document.getElementById("id_ctr_obj6").value = trueFalseString6;
+
+    // Update the strings based on checkbox selection
+    function setTrueFalse(num, group) {
+        if (group === 1) {
+            // Update the first string (trueFalseString)
+            let updatedValue = trueFalseString.split('');
+            updatedValue[num] = allInputs[num].checked ? 'T' : 'F';
+            trueFalseString = updatedValue.join('');
+            document.getElementById("id_ctr_obj").value = trueFalseString;
+        } else if (group === 2) {
+            // Update the second string (trueFalseString2)
+            let updatedValue2 = trueFalseString2.split('');
+            updatedValue2[num - 5] = allInputs[num].checked ? 'T' : 'F';  // Adjust index for second set of checkboxes
+            trueFalseString2 = updatedValue2.join('');
+            document.getElementById("id_ctr_obj2").value = trueFalseString2;
+        } else if (group === 3) {
+            // Update the second string (trueFalseString3)
+            let updatedValue3 = trueFalseString3.split('');
+            updatedValue3[num - 10] = allInputs[num].checked ? 'T' : 'F';  // Adjust index for second set of checkboxes
+            trueFalseString3 = updatedValue3.join('');
+            document.getElementById("id_ctr_obj3").value = trueFalseString3;
+        } else if (group === 4) {
+            // Update the second string (trueFalseString3)
+            let updatedValue4 = trueFalseString4.split('');
+            updatedValue4[num - 15] = allInputs[num].checked ? 'T' : 'F';  // Adjust index for second set of checkboxes
+            trueFalseString4 = updatedValue4.join('');
+            document.getElementById("id_ctr_obj4").value = trueFalseString4;
+        } else if (group === 5) {
+            // Update the second string (trueFalseString3)
+            let updatedValue5 = trueFalseString5.split('');
+            updatedValue5[num - 20] = allInputs[num].checked ? 'T' : 'F';  // Adjust index for second set of checkboxes
+            trueFalseString5 = updatedValue5.join('');
+            document.getElementById("id_ctr_obj5").value = trueFalseString5;
+        } else if (group === 6) {
+            // Update the second string (trueFalseString3)
+            let updatedValue6 = trueFalseString6.split('');
+            updatedValue6[num - 25] = allInputs[num].checked ? 'T' : 'F';  // Adjust index for second set of checkboxes
+            trueFalseString6 = updatedValue6.join('');
+            document.getElementById("id_ctr_obj6").value = trueFalseString6;
+        }
+    }
+</script>
+
+{{ endblock }}

@@ -1,0 +1,21 @@
+{{ block content }}
+<link rel="stylesheet" href="{{ static 'oda_style.css' }}">
+
+<div class="transition-container">
+    <h2>Task 2 / 3</h2>
+    <p>
+        Please carefully read the task description and click next when you are ready to start.
+    </p>
+    <hr style="margin: 2rem 0;">
+    <p>
+       <strong>Now, you are interested in finding information about the county where you live or the one you know best.</strong><br><br>
+        Your goal is to identify <em>the top three spending categories for that county in 2024.</em>
+    </p>
+    <hr style="margin: 2rem 0;">
+    <p>
+        When you are ready, click the button below to start the task.
+    </p>
+    {{ next_button }}
+</div>
+
+{{ endblock }}

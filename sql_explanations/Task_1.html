@@ -1,0 +1,109 @@
+{{ block content }}
+
+<link rel="stylesheet" href="{{ static 'style.css' }}">
+<div class="layout">
+  <!-- Left: Tasks -->
+  <div class="pane pane--tasks">
+    <div class="task_nr">Task 1 / 6</div>
+    <p class="max-w-prose">Please use the assistant’s explanation to answer the following questions.</p>
+    <hr>
+
+    <div class="_formfield">
+      <p><strong>Which of the following statements is TRUE about the query (multiple choice)?</strong></p>
+
+      <div class="choices choices--mc">
+        <div class="choice">{{ formfield 'task_1_mc_a' }}</div>
+        <div class="choice">{{ formfield 'task_1_mc_b' }}</div>
+        <div class="choice">{{ formfield 'task_1_mc_c' }}</div>
+        <div class="choice">{{ formfield 'task_1_mc_d' }}</div>
+      </div>
+
+      <small><em>(You may select multiple options.)</em></small>
+    </div>
+
+    <hr>
+
+    <div class="actions">
+      {{ next_button }}
+    </div>
+  </div>
+
+  <!-- Right: iframe -->
+  <div class="pane pane--viewer viewer">
+    <iframe id="assistantFrame"></iframe>
+  </div>
+</div>
+
+<script>
+  window.addEventListener('load', function () {
+    var explModeRaw = "{{ player.expl_mode }}"; 
+    console.log("Expl mode raw:", explModeRaw);
+    var val = (explModeRaw || "").toString().trim().toLowerCase();
+    var explMode = (val === "true" || val === "1" || val === "yes");
+
+    var baseUrl = "{{ C.PROTOTYPE_URL }}";
+    var mode = explMode ? "fm" : "blm";
+
+    function joinUrl(base, path) {
+      if (!base.endsWith('/')) base += '/';
+      return base + path.replace(/^\/+/, '');
+    }
+
+    var taskId = "1";
+    document.getElementById("assistantFrame").src = joinUrl(baseUrl, mode + "/task_" + taskId);
+  }); 
+</script>
+
+<style>
+  body.nocopy, body.nocopy * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  body.nocopy input,
+  body.nocopy textarea,
+  body.nocopy [contenteditable="true"],
+  body.nocopy .allow-select {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+  }
+</style>
+
+<script>
+  (function () {
+    document.addEventListener('DOMContentLoaded', function () {
+      document.body.classList.add('nocopy');
+
+      const prevent = e => { e.preventDefault(); e.stopPropagation(); };
+
+      document.addEventListener('copy',  prevent, { capture: true });
+      document.addEventListener('cut',   prevent, { capture: true });
+      document.addEventListener('contextmenu', prevent, { capture: true });
+
+      document.addEventListener('selectstart', function (e) {
+        if (!e.target.closest('input, textarea, [contenteditable="true"], .allow-select')) {
+          prevent(e);
+        }
+      }, { capture: true });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && ['c','x','a'].includes(e.key.toLowerCase())) {
+          prevent(e);
+        }
+      }, { capture: true });
+
+      document.querySelectorAll('img').forEach(img => img.setAttribute('draggable','false'));
+
+      document.addEventListener('dragstart', prevent, { capture: true });
+    });
+  })();
+</script>
+
+<style>
+  #_otree-title{
+    display: none;
+  }
+</style>
+
+{{ endblock }}
+

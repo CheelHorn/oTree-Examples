@@ -1,0 +1,16 @@
+{{ block content }}
+<link rel="stylesheet" href="{% static 'oda_style.css' %}">
+
+<h1>Experiment Information and Consent Form</h1>
+<p>Dear Participant,</p>
+
+<p>Thank you for participating in our study. Before we begin, we would like to provide you with some information about the study and inform you about data protection.</p>
+
+<p><strong>Ethical Guidelines:</strong> This study is conducted according to the ethical guidelines of the Karlsruhe Institute of Technology (KIT). More information about data protection and data processing can be found at the following link: 
+<a id="privacyPolicyLink" href="https://www.dsb.kit.edu/english/datenschutz.php" target="_blank">Privacy Policy</a></p>
+
+{{ formfields }}
+
+{{ next_button }}
+
+{{ endblock }}

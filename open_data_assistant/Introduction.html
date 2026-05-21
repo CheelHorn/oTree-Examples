@@ -1,0 +1,36 @@
+{{ block content }}
+<link rel="stylesheet" href="{% static 'oda_style.css' %}">
+
+<h1>Experiment Information and Consent Form</h1>
+<p>Dear Participant,</p>
+
+<p>Thank you for participating in our study. Before we begin, we would like to provide you with some information about the study and inform you about data protection.</p>
+
+<p><strong>Study Leader:</strong> Prof. Alexander Mädche (Karlsruhe Institute of Technology)</p>
+
+<p><strong>Procedure:</strong>In this study, you will be asked to complete a series of tasks using the Texas Open Data Assistant. The study will be conducted online, and you can participate from your own device. The study consists of the following parts:</p>
+<ol>
+    <li><strong>Demographics:</strong> You will be asked to provide some basic demographic information about yourself</li>
+    <li><strong>Tasks:</strong> You will be asked to complete three tasks using the Texas Open Data Assistant. The tasks involve finding specific information from open data sources.</li>
+    <li><strong>Questionnaire:</strong> After completing the tasks, you will be asked to fill out a questionnaire about your experience using the Texas Open Data Assistant.</li>
+    <li><strong>Feedback:</strong> Finally, you will have the opportunity to provide feedback on the study and the assistant.</li>
+</ol>
+
+<p><strong>Eligibility Criteria:</strong> You are eligible to participate if your are a resident of Texas and have not yet participated in this study.</p>
+
+<p><strong>Risks:</strong> There are no physical or psychological risks associated with this study beyond the usual risks of everyday life.</p>
+
+<p><strong>Confidentiality:</strong> The data collected in this study may be published in a scientific article. The study results will be published exclusively in aggregated form. The research data may also be shared as part of publications, if necessary. Under no circumstances will your identity or personal involvement in this study be disclosed. We do not collect IP addresses, and we will delete the Prolific ID from the dataset once the study is complete and the payment to you has been processed. Therefore, it will not be possible to identify you after the study has ended.</p>
+
+<p><strong>Your Rights:</strong> Participation in the study is voluntary. There is no disadvantage if you choose not to participate in the study.</p>
+
+<p><strong>Compensation:</strong> You will receive compensation for your participation in this study based on your performance. The <strong>minimum compensation is $6</strong>, and you can earn <strong>up to $9</strong> depending on the number of correct answers you provide during the study.</p>
+
+<p><strong>Ethical Guidelines:</strong> This study is conducted according to the ethical guidelines of the Karlsruhe Institute of Technology (KIT). More information about data protection and data processing can be found at the following link: 
+<a id="privacyPolicyLink" href="https://www.dsb.kit.edu/english/datenschutz.php" target="_blank">Privacy Policy</a></p>
+
+{{ formfields }}
+
+{{ next_button }}
+
+{{ endblock }}

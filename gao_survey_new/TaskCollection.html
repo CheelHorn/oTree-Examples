@@ -1,0 +1,199 @@
+<!-- TaskCollection.html -->
+
+{{ block title }}
+    Generative AI Tasks Survey
+{{ endblock }}
+
+{{ block content }}
+
+<div class="mb-4">
+    <h4>For what tasks do you use generative AI in your everyday activity in general?</h4>
+    <p class="text-muted">Please be completely open in your thinking and do not restrict yourself to certain areas. On the other hand, please be as precise as possible when you think about an application area.</p>
+</div>
+
+<div id="tasks-container">
+    <!-- Existing tasks will be loaded here by JavaScript -->
+</div>
+
+<button type="button" class="btn btn-primary" id="add-task-btn">
+    <i class="fa fa-plus"></i> Add Another Task
+</button>
+
+<input type="hidden" name="tasks_data" id="tasks-data" value="[]" />
+
+<br><br>
+<button class="otree-btn-next btn btn-primary mt-4">Next</button>
+
+<script>
+    let tasks = [];
+    
+    function renderTasks() {
+        const container = document.getElementById('tasks-container');
+        container.innerHTML = '';
+        
+        tasks.forEach((task, index) => {
+            const taskDiv = document.createElement('div');
+            taskDiv.className = 'task-item card mb-4';
+            taskDiv.innerHTML = `
+                <div class="card-header d-flex justify-content-between align-items-center bg-light">
+                    <h5>Task ${index + 1}</h5>
+                    <button type="button" class="btn btn-sm btn-danger remove-task" data-index="${index}">
+                        <i class="fa fa-trash"></i> Remove
+                    </button>
+                </div>
+                <div class="card-body">
+                    <!-- Task Name -->
+                    <div class="form-group">
+                        <label><strong>Task Name:</strong></label>
+                        <input type="text" class="form-control task-name" value="${task.task_name || ''}" 
+                               data-index="${index}" required>
+                        <small class="form-text text-muted">Describe the specific task you use generative AI for (e.g., "Writing email responses", "Generating code", "Summarizing articles")</small>
+                    </div>
+                    
+                    <!-- Tool Used -->
+                    <div class="form-group mt-3">
+                        <label><strong>1. What tool do you use for achieving the task?</strong></label>
+                        <input type="text" class="form-control task-tool-used" value="${task.tool_used || ''}" 
+                               data-index="${index}" required>
+                        <small class="form-text text-muted">e.g., ChatGPT, Claude, Bard, Midjourney, DALL-E, etc.</small>
+                    </div>
+                    
+                    <!-- Usage Process -->
+                    <div class="form-group mt-3">
+                        <label><strong>2. How do you use the tool for executing the task?</strong></label>
+                        <textarea class="form-control task-usage-process" rows="4"
+                                  data-index="${index}" required>${task.usage_process || ''}</textarea>
+                        <small class="form-text text-muted">Please provide a step by step description if possible or add details about the prompts/tool handling you are using.</small>
+                    </div>
+                    
+                    <!-- Automation Level -->
+                    <div class="form-group mt-3">
+                        <label><strong>3. How well does this tool automate the task?</strong></label>
+                        <textarea class="form-control task-automation-level" rows="3"
+                                  data-index="${index}" required>${task.automation_level || ''}</textarea>
+                        <small class="form-text text-muted">Describe your satisfaction with the current level of automation.</small>
+                    </div>
+                    
+                    <!-- Needed Capabilities -->
+                    <div class="form-group mt-3">
+                        <label><strong>4. What capabilities does it need to further automate the task?</strong></label>
+                        <textarea class="form-control task-needed-capabilities" rows="3"
+                                  data-index="${index}" required>${task.needed_capabilities || ''}</textarea>
+                        <small class="form-text text-muted">What improvements or new features would make this tool more effective for your task?</small>
+                    </div>
+                </div>
+            `;
+            container.appendChild(taskDiv);
+        });
+        
+        // Update the hidden input with the JSON data
+        document.getElementById('tasks-data').value = JSON.stringify(tasks);
+    }
+    
+
+    
+    // Add new task
+    document.getElementById('add-task-btn').addEventListener('click', function() {
+        tasks.push({
+            task_name: '',
+            tool_used: '',
+            usage_process: '',
+            automation_level: '',
+            needed_capabilities: ''
+        });
+        renderTasks();
+    });
+    
+    // Remove task
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('remove-task') || e.target.parentElement.classList.contains('remove-task')) {
+            const button = e.target.classList.contains('remove-task') ? e.target : e.target.parentElement;
+            const index = parseInt(button.dataset.index);
+            tasks.splice(index, 1);
+            renderTasks();
+        }
+    });
+    
+    // Update task data when input changes
+    document.addEventListener('input', function(e) {
+        if (!e.target.dataset.index) return;
+        
+        const index = parseInt(e.target.dataset.index);
+        
+        if (e.target.classList.contains('task-name')) {
+            tasks[index].task_name = e.target.value;
+        }
+        else if (e.target.classList.contains('task-tool-used')) {
+            tasks[index].tool_used = e.target.value;
+        }
+        else if (e.target.classList.contains('task-usage-process')) {
+            tasks[index].usage_process = e.target.value;
+        }
+        else if (e.target.classList.contains('task-automation-level')) {
+            tasks[index].automation_level = e.target.value;
+        }
+        else if (e.target.classList.contains('task-needed-capabilities')) {
+            tasks[index].needed_capabilities = e.target.value;
+        }
+        
+        document.getElementById('tasks-data').value = JSON.stringify(tasks);
+    });
+    
+    // Form validation
+    document.querySelector('.otree-btn-next').addEventListener('click', function(e) {
+        let valid = true;
+        const requiredFields = document.querySelectorAll('#tasks-container input[required], #tasks-container textarea[required]');
+        
+        requiredFields.forEach(field => {
+            if (!field.value) {
+                field.classList.add('is-invalid');
+                valid = false;
+            } else {
+                field.classList.remove('is-invalid');
+            }
+        });
+        
+        if (!valid) {
+            e.preventDefault();
+            alert('Please fill in all required fields for each task.');
+            
+            // Scroll to the first invalid field
+            const firstInvalid = document.querySelector('.is-invalid');
+            if (firstInvalid) {
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    });
+    
+    // If no tasks yet, add one to start
+    if (tasks.length === 0) {
+        document.getElementById('add-task-btn').click();
+    }
+</script>
+
+<style>
+    .task-item {
+        margin-bottom: 30px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .card-header {
+        border-bottom: 1px solid #ddd;
+    }
+    .is-invalid {
+        border-color: #dc3545;
+        background-color: #fff8f8;
+    }
+    textarea {
+        resize: vertical;
+    }
+    label {
+        margin-bottom: 0.25rem;
+    }
+    .form-text {
+        font-size: 0.8rem;
+    }
+</style>
+
+{{ endblock }}
